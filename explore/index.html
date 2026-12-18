@@ -15,7 +15,7 @@
 }
 
 body {
-    background-color: rgb(79, 0, 28);
+    background-color: #4f091d;
     margin: 0;
     padding: 20px;
 }
@@ -216,6 +216,109 @@ body {
         column-gap: 10px;
     }
 }
+
+.page-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        135deg,
+        #8c682e,
+        #f8e3a0,
+        #c99a3c,
+        #fff1bd,
+        #9b702b
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    background-size: 200% auto;
+    animation: goldShine 4s linear infinite,
+               titleAppear 1s ease forwards;
+
+    filter: drop-shadow(0 0 5px rgba(255, 207, 100, 0.35));
+}
+
+@keyframes goldShine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes contentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Top bar */
+.top-bar {
+    animation: contentAppear 0.9s ease both;
+}
+
+/* Gallery cards */
+.gallery div {
+    animation: contentAppear 1s ease both;
+}
+
+/* Staggered appearance */
+.gallery div:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.gallery div:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.gallery div:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.gallery div:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.side-menu {
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
+}
+
+.side-menu:not(.active) {
+    opacity: 0;
+}
+
+.side-menu.active {
+    opacity: 1;
+}
     </style>
 </head>
 <body>
@@ -224,6 +327,8 @@ body {
     <a href="/" class="back-button">
         <span class="material-symbols-outlined">arrow_back</span>
     </a>
+
+    <h2 class="page-title">Explore</h2>
 
     <button class="menu-button" id="menu-button">
         <span class="material-symbols-outlined">menu</span>
