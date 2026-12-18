@@ -9,6 +9,10 @@
           maximum-scale=1.0, minimum-scale=1.0,
           user-scalable=no">
 
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
     <title>ArtFulls</title>
 
     <style>
@@ -28,6 +32,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            background-color: #cacaca;
         }
 
         /* Main Artwork */
@@ -54,8 +59,8 @@
             width: 100%;
             text-align: center;
             font-size: 32px;
-            font-family: Georgia, serif;
-            color: #222;
+            font-family: "Anton", sans-serif;
+            color: #4f091d;
             z-index: 5;
         }
         .page-subtitle {
@@ -65,8 +70,8 @@
             width: 100%;
             text-align: center;
             font-size: 15px;
-            font-family: Georgia, serif;
-            color: #222;
+            font-family: "Anton", sans-serif;
+            color: #4f091d;
             z-index: 6;
         }
 
@@ -95,11 +100,18 @@
     background: linear-gradient(
         to right,
         transparent,
-        #999 20%,
-        #999 80%,
+        #4f091d 20%,
+        #4f091d 80%,
         transparent
     );
 }
+
+.anton-regular {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
     </style>
 </head>
 
@@ -114,12 +126,13 @@
     </div>
 
     <!-- Text -->
-    <div class="page-title">
-        ArtFulls
-    </div>
-    <div class="page-subtitle">
-        A World Full of Art
-    </div>
+    <div class="page-title anton-regular">
+    ArtFulls
+</div>
+
+<div class="page-subtitle anton-regular">
+    A World Full of Art
+</div>
 
     <!-- Statue -->
     <img
