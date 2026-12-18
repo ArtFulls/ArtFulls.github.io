@@ -2,10 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
     <title>ArtFulls</title>
 
     <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
     .artwork {
         width: 500px;
         max-width: calc(100% - 30px);
@@ -21,11 +33,9 @@
     }
 
     body {
-        min-height: 100vh;
         display: flex;
         justify-content: center;
         align-items: center;
-        margin: 0;
     }
 </style>
 
