@@ -67,7 +67,7 @@
             font-size: 15px;
             font-family: Georgia, serif;
             color: #222;
-            z-index: 5;
+            z-index: 6;
         }
 
         /* Statue */
@@ -81,6 +81,25 @@
             z-index: 10;
             pointer-events: none;
         }
+
+        .page-title::after {
+    content: "";
+    display: block;
+
+    width: 260px;
+    max-width: 80%;
+    height: 1.5px;
+
+    margin: 30px auto 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #999 20%,
+        #999 80%,
+        transparent
+    );
+}
     </style>
 </head>
 
