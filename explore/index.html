@@ -1,1 +1,264 @@
-شکسینتبکشستمسنلشسللمنتلنمسیت
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+
+    
+
+    <style>
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(79, 0, 28);
+    margin: 0;
+    padding: 20px;
+}
+
+.gallery {
+    max-width: 880px;
+    margin: 0 auto;
+
+    columns: 200px;
+    column-gap: 20px;
+}
+
+.gallery div {
+    width: 100%;
+    height: auto;
+    background-color: aliceblue;
+    border: 2px solid black;
+    border-radius: 5%;
+    overflow: hidden;
+
+    break-inside: avoid;
+    margin-bottom: 20px;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.top-bar {
+    width: 100%;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    margin-bottom: 25px;
+}
+
+.back-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-3px);
+}
+
+.material-symbols-outlined {
+    font-size: 24px;
+}
+
+.top-bar {
+    width: 100%;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.back-button,
+.menu-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-button:hover,
+.menu-button:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.menu-button {
+    margin-left: auto;
+}
+
+.material-symbols-outlined {
+    font-size: 24px;
+}
+
+/* Side menu */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    max-width: 80%;
+    height: 100vh;
+    background: #F1E9DC;
+    z-index: 1001;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+.side-menu a {
+    color: #4f001c;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.close-menu {
+    align-self: flex-end;
+    border: none;
+    background: none;
+    color: #4f001c;
+    cursor: pointer;
+}
+
+/* Dark overlay */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu a {
+    position: relative;
+    color: #4f001c;
+    text-decoration: none;
+    font-size: 17px;
+    padding: 13px 5px;
+    background: none;
+    border: none;
+}
+
+.side-menu a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(79, 0, 28, 0.25),
+        transparent
+    );
+}
+    </style>
+</head>
+<body>
+    <nav class="top-bar">
+
+    <a href="/" class="back-button">
+        <span class="material-symbols-outlined">arrow_back</span>
+    </a>
+
+    <button class="menu-button" id="menu-button">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+
+</nav>
+
+<div class="side-menu" id="side-menu">
+    <button class="close-menu" id="close-menu">
+        <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <a href="/">Home</a>
+    <a href="/explore/">Explore</a>
+</div>
+
+<div class="menu-overlay" id="menu-overlay"></div>
+
+    <main class="gallery">
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_lN-OEIy4GLjxB9Z72N0wm2CEW4NxhD4BMyRkmIwnyw&s=10" alt="Artwork">
+        </div>
+
+        <div>
+            <img src="https://i.icanvas.com/ic3/hero-image/classic-fine-art-300.jpg?fit=crop&width=1440&height=810" alt="Artwork">
+        </div>
+
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPqoE1UJUYqEUMLdo56auAEN2y-7yd2drxD8ndUw0V43f6SilEcL3Tijc&s=10" alt="Artwork">
+        </div>
+
+        <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSvStA7_1Z7DC28qckgLSrR018WbCyokXoyay6E4U-rk14KCSHFZsd940e&s=10" alt="Artwork">
+        </div>
+    </main>
+
+    <script>
+const menuButton = document.getElementById("menu-button");
+const closeButton = document.getElementById("close-menu");
+const sideMenu = document.getElementById("side-menu");
+const overlay = document.getElementById("menu-overlay");
+
+function openMenu() {
+    sideMenu.classList.add("active");
+    overlay.classList.add("active");
+}
+
+function closeMenu() {
+    sideMenu.classList.remove("active");
+    overlay.classList.remove("active");
+}
+
+menuButton.addEventListener("click", openMenu);
+closeButton.addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
+</script>
+</body>
+</html>
