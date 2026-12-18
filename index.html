@@ -9,9 +9,12 @@
           maximum-scale=1.0, minimum-scale=1.0,
           user-scalable=no">
 
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=music_off,music_note" />
 
     <title>ArtFulls</title>
 
@@ -63,6 +66,7 @@
             color: #4f091d;
             z-index: 5;
         }
+
         .page-subtitle {
             position: fixed;
             top: 70px;
@@ -73,6 +77,29 @@
             font-family: "Anton", sans-serif;
             color: #4f091d;
             z-index: 6;
+        }
+
+        .page-title::after {
+            content: "";
+            display: block;
+            width: 260px;
+            max-width: 80%;
+            height: 1.5px;
+            margin: 30px auto 0;
+
+            background: linear-gradient(
+                to right,
+                transparent,
+                #4f091d 20%,
+                #4f091d 80%,
+                transparent
+            );
+        }
+
+        .anton-regular {
+            font-family: "Anton", sans-serif;
+            font-weight: 400;
+            font-style: normal;
         }
 
         /* Statue */
@@ -87,31 +114,52 @@
             pointer-events: none;
         }
 
-        .page-title::after {
-    content: "";
-    display: block;
+        /* Music Button */
+        #music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
 
-    width: 260px;
-    max-width: 80%;
-    height: 1.5px;
+            width: 42px;
+            height: 42px;
 
-    margin: 30px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    background: linear-gradient(
-        to right,
-        transparent,
-        #4f091d 20%,
-        #4f091d 80%,
-        transparent
-    );
+            border: 1px solid rgba(79, 9, 29, 0.25);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+
+            color: #4f091d;
+            cursor: pointer;
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+            transition: 0.3s;
+        }
+
+        #music-toggle span {
+            font-family: "Material Symbols Outlined";
+            font-size: 22px;
+            font-weight: normal;
+            font-style: normal;
+            line-height: 1;
+        }
+
+        #music-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        .material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
 }
-
-.anton-regular {
-  font-family: "Anton", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
     </style>
 </head>
 
@@ -127,12 +175,12 @@
 
     <!-- Text -->
     <div class="page-title anton-regular">
-    ArtFulls
-</div>
+        ArtFulls
+    </div>
 
-<div class="page-subtitle anton-regular">
-    A World Full of Art
-</div>
+    <div class="page-subtitle anton-regular">
+        A World Full of Art
+    </div>
 
     <!-- Statue -->
     <img
@@ -140,6 +188,48 @@
         src="https://raw.githubusercontent.com/ArtFulls/photos/3b1400dafdea40a544faa9c7f3950b100c113060/Rape-of-Proserpina-by-lorenzo-Ghiglieri-Trasnparent.png"
         alt="The Rape of Proserpina"
     >
+
+    <!-- Background Music -->
+    <audio id="background-music" loop preload="auto">
+        <source src="https://raw.githubusercontent.com/ArtFulls/photos/6bb207148b748bb27ff8ab3441b54e03d93c70c3/hans_zimmer_interstellar_day%20one%20128.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle" aria-label="Toggle music">
+    <span class="material-symbols-outlined">music_off</span>
+</button>
+
+    <script>
+        const music = document.getElementById("background-music");
+        const musicButton = document.getElementById("music-toggle");
+        const musicIcon = musicButton.querySelector("span");
+
+        let isPlaying = false;
+
+        async function playMusic() {
+            try {
+                await music.play();
+
+                isPlaying = true;
+                musicIcon.textContent = "music_note";
+
+            } catch (error) {
+                isPlaying = false;
+                musicIcon.textContent = "music_off";
+            }
+        }
+
+        musicButton.addEventListener("click", async () => {
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+                musicIcon.textContent = "music_off";
+            } else {
+                await playMusic();
+            }
+        });
+
+        window.addEventListener("load", playMusic);
+    </script>
 
 </body>
 </html>
