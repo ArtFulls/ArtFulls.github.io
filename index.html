@@ -30,12 +30,14 @@
             align-items: center;
         }
 
+        /* Main Artwork */
         .artwork {
+            position: relative;
+            z-index: 1;
             width: 500px;
             max-width: calc(100% - 30px);
             border-radius: 5px;
             overflow: hidden;
-            margin: 0 auto;
         }
 
         .artwork img {
@@ -44,6 +46,31 @@
             height: auto;
         }
 
+        /* Text */
+        .page-title {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 32px;
+            font-family: Georgia, serif;
+            color: #222;
+            z-index: 5;
+        }
+        .page-subtitle {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 15px;
+            font-family: Georgia, serif;
+            color: #222;
+            z-index: 5;
+        }
+
+        /* Statue */
         .statue {
             position: fixed;
             top: 100px;
@@ -67,7 +94,15 @@
         >
     </div>
 
-    <!-- Statue Image -->
+    <!-- Text -->
+    <div class="page-title">
+        ArtFulls
+    </div>
+    <div class="page-subtitle">
+        A World Full of Art
+    </div>
+
+    <!-- Statue -->
     <img
         class="statue"
         src="https://raw.githubusercontent.com/ArtFulls/photos/3b1400dafdea40a544faa9c7f3950b100c113060/Rape-of-Proserpina-by-lorenzo-Ghiglieri-Trasnparent.png"
