@@ -21,10 +21,12 @@ body {
 }
 
 .gallery {
-    max-width: 880px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
 
     columns: 200px;
+    column-width: 200px;
     column-gap: 20px;
 }
 
@@ -195,6 +197,24 @@ body {
         rgba(79, 0, 28, 0.25),
         transparent
     );
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        column-width: 140px;
+        column-gap: 12px;
+    }
+
+    .gallery div {
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .gallery {
+        column-width: 120px;
+        column-gap: 10px;
+    }
 }
     </style>
 </head>
