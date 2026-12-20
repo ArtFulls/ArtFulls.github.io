@@ -587,6 +587,48 @@ a:focus-visible {
     font-weight: normal;
     line-height: 1;
 }
+
+/* Download Button */
+
+.lightbox-download {
+    position: absolute;
+    top: 25px;
+    right: 90px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lightbox-download:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.08);
+}
+
+.lightbox-download span {
+    font-size: 24px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .lightbox-download {
+        top: 15px;
+        right: 75px;
+    }
+}
     </style>
 </head>
 
@@ -633,6 +675,10 @@ a:focus-visible {
 <!-- Artwork Lightbox -->
 
 <div class="art-lightbox" id="art-lightbox">
+
+    <button class="lightbox-download" id="lightbox-download">
+    <span class="material-symbols-outlined">download</span>
+</button>
 
     <button class="lightbox-close" id="lightbox-close">
         <span class="material-symbols-outlined">close</span>
@@ -811,6 +857,42 @@ const lightbox = document.getElementById("art-lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxStyle = document.getElementById("lightbox-style");
 const lightboxClose = document.getElementById("lightbox-close");
+
+const lightboxDownload = document.getElementById("lightbox-download");
+
+lightboxDownload.addEventListener("click", async () => {
+
+    const imageUrl = lightboxImage.src;
+
+    if (!imageUrl) return;
+
+    try {
+        const response = await fetch(imageUrl);
+
+        if (!response.ok) {
+            throw new Error("Download failed");
+        }
+
+        const blob = await response.blob();
+        const downloadUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.download = "ArtFulls-Artwork.jpg";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(downloadUrl);
+        }, 1000);
+
+    } catch (error) {
+        window.open(imageUrl, "_blank");
+    }
+
+});
 
 artworks.forEach(artwork => {
 
