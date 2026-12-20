@@ -188,6 +188,44 @@
     background: #6b102b;
     transform: translateX(-50%) scale(1.05);
 }
+
+/* Remove Blue Tap Highlight */
+
+*,
+*::before,
+*::after {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
+}
+
+/* Remove Focus Effects */
+
+*:focus,
+*:focus-visible,
+*:active {
+    outline: none !important;
+}
+
+/* Buttons and Links */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent !important;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Music Button */
+
+#music-toggle:focus,
+#music-toggle:active,
+#music-toggle:focus-visible,
+.main-button:focus,
+.main-button:active,
+.main-button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
     </style>
 </head>
 
