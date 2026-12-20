@@ -513,6 +513,45 @@
         right: 15px;
     }
 }
+
+/* Remove blue tap highlight everywhere */
+
+*,
+*::before,
+*::after {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
+}
+
+/* Remove default focus outline */
+
+*:focus,
+*:focus-visible,
+*:active {
+    outline: none !important;
+}
+
+/* Remove browser default button effects */
+
+button,
+a,
+input,
+textarea,
+select {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Remove focus shadows */
+
+button:focus,
+button:focus-visible,
+a:focus,
+a:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
     </style>
 </head>
 
