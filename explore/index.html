@@ -142,7 +142,7 @@
             width: 280px;
             max-width: 80%;
             height: 100vh;
-            background: #F1E9DC;
+            background: #4f091d;
             z-index: 1001;
             padding: 30px;
             display: flex;
@@ -163,7 +163,7 @@
 
         .side-menu a {
             position: relative;
-            color: #4f001c;
+            color: #D9A82F;
             text-decoration: none;
             font-size: 17px;
             padding: 13px 5px;
@@ -182,7 +182,7 @@
     background: linear-gradient(
         to right,
         transparent,
-        rgba(79,0,28,0.3),
+        rgba(217,168,47,0.3),
         transparent
     );
 }
@@ -199,7 +199,7 @@
             align-self: flex-end;
             border: none;
             background: none;
-            color: #4f001c;
+            color: #D9A82F;
             cursor: pointer;
         }
 
@@ -375,6 +375,29 @@
     align-items: center;
     text-align: center;
 }
+
+/* Menu wings */
+
+.side-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.menu-wing {
+    width: 35px;
+    height: auto;
+    object-fit: contain;
+}
+
+.right-wing {
+    transform: scaleX(-1);
+}
+
+.side-menu a span {
+    flex-shrink: 0;
+}
     </style>
 </head>
 
@@ -396,18 +419,27 @@
 
     <!-- Side menu -->
 
-    <div class="side-menu" id="side-menu">
+<div class="side-menu" id="side-menu">
 
-        <button class="close-menu" id="close-menu">
-            <span class="material-symbols-outlined">close</span>
-        </button>
+    <button class="close-menu" id="close-menu">
+        <span class="material-symbols-outlined">close</span>
+    </button>
 
-        <a href="/">Home</a>
-        <a href="/explore/">Explore</a>
+    <a href="/">
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing">
+        <span>Home</span>
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing right-wing">
+    </a>
 
-    </div>
+    <a href="/explore/">
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing">
+        <span>Explore</span>
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing right-wing">
+    </a>
 
-    <div class="menu-overlay" id="menu-overlay"></div>
+</div>
+
+<div class="menu-overlay" id="menu-overlay"></div>
 
     <!-- Categories -->
 
@@ -476,6 +508,14 @@
 
         <div data-style="Cubism">
             <img src="https://raw.githubusercontent.com/ArtFulls/photos/8edbb64a79e2a109295daf77f6e55d62294bc642/Art/IMG_20261219_195646_871.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Realism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/a44cb65818d7424a7830f8e4e2afde4754770b72/Art/IMG_20261220_142242_047.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Realism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/8d38d9309ac2b6ef52d1985320ef1348efb75299/Art/IMG_20261220_142626_187.jpg" alt="Artwork">
         </div>
 
     </main>
