@@ -399,6 +399,7 @@
     flex-shrink: 0;
 }
 
+
 /* Artwork Lightbox */
 
 .art-lightbox {
@@ -410,9 +411,9 @@
     align-items: center;
     justify-content: center;
 
-    background: rgba(0,0,0,0.88);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
     opacity: 0;
     visibility: hidden;
@@ -426,27 +427,46 @@
     visibility: visible;
 }
 
+/* Artwork Container */
+
+.lightbox-artwork {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: fit-content;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+/* Artwork Image */
+
 .lightbox-image {
-    max-width: 90%;
+    display: block;
+
+    max-width: 90vw;
     max-height: 85vh;
+
+    width: auto;
+    height: auto;
 
     object-fit: contain;
     border-radius: 4px;
 
     transform: scale(0.94);
-    transition: 0.4s ease;
+    transition: transform 0.4s ease;
 }
 
 .art-lightbox.active .lightbox-image {
     transform: scale(1);
 }
 
-/* Artwork style */
+/* Artwork Style */
 
 .lightbox-style {
-    position: absolute;
-    bottom: 30px;
-    left: 35px;
+    position: static;
+
+    margin-top: 12px;
 
     color: #D9A82F;
     font-family: Arial, sans-serif;
@@ -456,7 +476,7 @@
     opacity: 0.9;
 }
 
-/* Close button */
+/* Close Button */
 
 .lightbox-close {
     position: absolute;
@@ -483,6 +503,8 @@
     padding: 0;
     cursor: pointer;
 
+    -webkit-tap-highlight-color: transparent;
+
     transform: rotate(0deg);
     transition: transform 0.4s ease, background 0.3s ease;
 }
@@ -492,19 +514,25 @@
     transform: rotate(180deg);
 }
 
+/* Mobile */
+
 @media (max-width: 600px) {
+
     .art-lightbox {
         padding: 15px;
     }
 
-    .lightbox-image {
+    .lightbox-artwork {
         max-width: 100%;
+    }
+
+    .lightbox-image {
+        max-width: calc(100vw - 30px);
         max-height: 78vh;
     }
 
     .lightbox-style {
-        bottom: 22px;
-        left: 18px;
+        margin-top: 9px;
         font-size: 12px;
     }
 
@@ -513,6 +541,7 @@
         right: 15px;
     }
 }
+
 
 /* Remove blue tap highlight everywhere */
 
@@ -603,9 +632,13 @@ a:focus-visible {
         &times;
     </button>
 
+    <div class="lightbox-artwork">
+
     <img class="lightbox-image" id="lightbox-image">
 
     <div class="lightbox-style" id="lightbox-style"></div>
+
+</div>
 
 </div>
 
