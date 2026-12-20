@@ -581,6 +581,12 @@ a:focus-visible {
     outline: none !important;
     box-shadow: none !important;
 }
+
+.lightbox-close span {
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 1;
+}
     </style>
 </head>
 
@@ -629,16 +635,16 @@ a:focus-visible {
 <div class="art-lightbox" id="art-lightbox">
 
     <button class="lightbox-close" id="lightbox-close">
-        &times;
+        <span class="material-symbols-outlined">close</span>
     </button>
 
     <div class="lightbox-artwork">
 
-    <img class="lightbox-image" id="lightbox-image">
+        <img class="lightbox-image" id="lightbox-image">
 
-    <div class="lightbox-style" id="lightbox-style"></div>
+        <div class="lightbox-style" id="lightbox-style"></div>
 
-</div>
+    </div>
 
 </div>
 
