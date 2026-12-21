@@ -987,18 +987,49 @@ lightbox.addEventListener("wheel", e => {
 
 }, { passive: false });
 
-lightbox.addEventListener("touchstart", e => {
-    touchStartX = e.changedTouches[0].screenX;
+// Mobile swipe - Zoom protection
+
+let touchStartY = 0;
+let wasZooming = false;
+
+lightboxImage.addEventListener("touchstart", e => {
+
+    wasZooming = e.touches.length > 1;
+
+    if (wasZooming) return;
+
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+
 }, { passive: true });
 
-lightbox.addEventListener("touchend", e => {
+lightboxImage.addEventListener("touchmove", e => {
 
-    const difference =
-        touchStartX - e.changedTouches[0].screenX;
+    if (e.touches.length > 1) {
+        wasZooming = true;
+    }
 
-    if (Math.abs(difference) < 50) return;
+}, { passive: true });
 
-    changeArtwork(difference > 0 ? 1 : -1);
+lightboxImage.addEventListener("touchend", e => {
+
+    if (wasZooming || e.changedTouches.length !== 1) {
+        wasZooming = false;
+        return;
+    }
+
+    const differenceX =
+        touchStartX - e.changedTouches[0].clientX;
+
+    const differenceY =
+        touchStartY - e.changedTouches[0].clientY;
+
+    if (
+        Math.abs(differenceX) > 60 &&
+        Math.abs(differenceX) > Math.abs(differenceY) * 1.3
+    ) {
+        changeArtwork(differenceX > 0 ? 1 : -1);
+    }
 
 }, { passive: true });
 
