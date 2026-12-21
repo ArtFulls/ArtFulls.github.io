@@ -989,34 +989,51 @@ lightbox.addEventListener("wheel", e => {
 
 // Mobile swipe - Zoom protection
 
+// Mobile swipe with pinch zoom protection
+
+let touchStartX = 0;
 let touchStartY = 0;
-let wasZooming = false;
+let touchStartTime = 0;
+let zooming = false;
+let multiTouchDetected = false;
 
 lightboxImage.addEventListener("touchstart", e => {
 
-    wasZooming = e.touches.length > 1;
-
-    if (wasZooming) return;
+    if (e.touches.length > 1) {
+        zooming = true;
+        multiTouchDetected = true;
+        return;
+    }
 
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
+    touchStartTime = Date.now();
 
 }, { passive: true });
 
 lightboxImage.addEventListener("touchmove", e => {
 
     if (e.touches.length > 1) {
-        wasZooming = true;
+        zooming = true;
+        multiTouchDetected = true;
     }
 
 }, { passive: true });
 
 lightboxImage.addEventListener("touchend", e => {
 
-    if (wasZooming || e.changedTouches.length !== 1) {
-        wasZooming = false;
+    // اگر ژست چندانگشتی بوده، تعویض عکس ممنوع
+    if (multiTouchDetected || zooming) {
+
+        if (e.touches.length === 0) {
+            zooming = false;
+            multiTouchDetected = false;
+        }
+
         return;
     }
+
+    if (e.changedTouches.length !== 1) return;
 
     const differenceX =
         touchStartX - e.changedTouches[0].clientX;
@@ -1024,9 +1041,12 @@ lightboxImage.addEventListener("touchend", e => {
     const differenceY =
         touchStartY - e.changedTouches[0].clientY;
 
+    const duration = Date.now() - touchStartTime;
+
     if (
-        Math.abs(differenceX) > 60 &&
-        Math.abs(differenceX) > Math.abs(differenceY) * 1.3
+        Math.abs(differenceX) > 80 &&
+        Math.abs(differenceX) > Math.abs(differenceY) * 1.5 &&
+        duration < 600
     ) {
         changeArtwork(differenceX > 0 ? 1 : -1);
     }
