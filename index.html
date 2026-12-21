@@ -1,212 +1,549 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0,
-          maximum-scale=1.0, minimum-scale=1.0,
-          user-scalable=no">
-
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@100..800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=music_off,music_note" />
-
-    <meta name="google-site-verification" content="7tTKXOEe8bDjEgckjhxCedJpJcXKEP9llV0sabslx0I" />
-
-    <title>ArtFulls | Art Gallery</title>
-
-<meta name="description" content="ArtFulls is an online art gallery featuring beautiful paintings, famous artists, and different art styles.">
-
-<meta name="keywords" content="ArtFulls, Art Fulls, art gallery, paintings, famous paintings, artwork">
-
-<meta name="author" content="ArtFulls">
-
-<meta property="og:site_name" content="ArtFulls">
-<meta property="og:title" content="ArtFulls | Art Gallery">
-<meta property="og:description" content="Discover beautiful paintings and explore the world of art.">
-<meta property="og:url" content="https://artfulls.github.io/">
-
-    <title>ArtFulls</title>
 
     <style>
         * {
             box-sizing: border-box;
         }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            overscroll-behavior: none;
-        }
-
         body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #cacaca;
+            background-color: #4f091d;
+            margin: 0;
+            padding: 20px;
         }
 
-        /* Main Artwork */
-        .artwork {
-            position: relative;
-            z-index: 1;
-            width: 500px;
-            max-width: calc(100% - 30px);
-            border-radius: 5px;
+        /* Gallery */
+
+        .gallery {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            columns: 200px;
+            column-width: 200px;
+            column-gap: 20px;
+        }
+
+        .gallery div {
+            width: 100%;
+            height: auto;
+            background-color: aliceblue;
+            border: 2px solid black;
+            border-radius: 5%;
             overflow: hidden;
+            break-inside: avoid;
+            margin-bottom: 20px;
+            animation: contentAppear 1s ease both;
         }
 
-        .artwork img {
+        .gallery img {
             display: block;
             width: 100%;
             height: auto;
         }
 
-        /* Text */
-        .page-title {
-            position: fixed;
-            top: 30px;
-            left: 0;
+        .gallery div:nth-child(1) { animation-delay: 0.1s; }
+        .gallery div:nth-child(2) { animation-delay: 0.2s; }
+        .gallery div:nth-child(3) { animation-delay: 0.3s; }
+        .gallery div:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Top bar */
+
+        .top-bar {
             width: 100%;
-            text-align: center;
-            font-size: 32px;
-            font-family: "Anton", sans-serif;
-            color: #4f091d;
-            z-index: 5;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-bottom: 8px;
+            animation: contentAppear 0.9s ease both;
         }
 
-        .page-subtitle {
-            position: fixed;
-            top: 70px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-size: 15px;
-            font-family: "Anton", sans-serif;
-            color: #4f091d;
-            z-index: 6;
-        }
-
-        .page-title::after {
-            content: "";
-            display: block;
-            width: 260px;
-            max-width: 80%;
-            height: 1.5px;
-            margin: 30px auto 0;
-
-            background: linear-gradient(
-                to right,
-                transparent,
-                #4f091d 20%,
-                #4f091d 80%,
-                transparent
-            );
-        }
-
-        .anton-regular {
-            font-family: "Anton", sans-serif;
-            font-weight: 400;
-            font-style: normal;
-        }
-
-        /* Statue */
-        .statue {
-            position: fixed;
-            top: 100px;
-            left: -10px;
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        /* Music Button */
-        #music-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-
-            width: 42px;
-            height: 42px;
-
+        .back-button,
+        .menu-button {
+            width: 45px;
+            height: 45px;
             display: flex;
             align-items: center;
             justify-content: center;
-
-            border: 1px solid rgba(79, 9, 29, 0.25);
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.25);
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-
-            color: #4f091d;
+            background: rgba(255,255,255,0.08);
             cursor: pointer;
-
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-
             transition: 0.3s;
         }
 
-        #music-toggle span {
-            font-family: "Material Symbols Outlined";
-            font-size: 22px;
-            font-weight: normal;
-            font-style: normal;
-            line-height: 1;
+        .back-button:hover,
+        .menu-button:hover {
+            background: rgba(255,255,255,0.2);
         }
 
-        #music-toggle:hover {
-            transform: scale(1.08);
+        .back-button:hover {
+            transform: translateX(-3px);
+        }
+
+        .menu-button {
+            margin-left: auto;
         }
 
         .material-symbols-outlined {
-    font-variation-settings:
-        'FILL' 0,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24;
+            font-size: 24px;
+        }
+
+        .page-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+            font-size: 27px;
+            font-weight: 600;
+            letter-spacing: 3px;
+
+            background: linear-gradient(
+                135deg,
+                #8c682e,
+                #f8e3a0,
+                #c99a3c,
+                #fff1bd,
+                #9b702b
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+
+            animation:
+                goldShine 4s linear infinite,
+                titleAppear 1s ease forwards;
+
+            filter: drop-shadow(0 0 5px rgba(255,207,100,0.35));
+        }
+
+        /* Side menu */
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            max-width: 80%;
+            height: 100vh;
+            background: #4f091d;
+            z-index: 1001;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+
+            transform: translateX(100%);
+            opacity: 0;
+            transition:
+                transform 0.4s ease,
+                opacity 0.4s ease;
+        }
+
+        .side-menu.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .side-menu a {
+            position: relative;
+            color: #D9A82F;
+            text-decoration: none;
+            font-size: 17px;
+            padding: 13px 5px;
+            background: none;
+            border: none;
+        }
+
+        .side-menu a::before,
+.side-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(217,168,47,0.3),
+        transparent
+    );
 }
 
-/* Main Button */
-.main-button {
+.side-menu a::before {
+    top: 0;
+}
+
+.side-menu a::after {
+    bottom: 0;
+}
+
+        .close-menu {
+            align-self: flex-end;
+            border: none;
+            background: none;
+            color: #D9A82F;
+            cursor: pointer;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Style categories */
+
+        .style-categories {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto 12px;
+            padding: 4px 2px;
+
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .style-categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .style-item {
+            position: relative;
+            flex: 0 0 auto;
+            padding: 7px 16px;
+
+            border: none;
+            outline: none;
+            border-radius: 30px;
+
+            background: transparent;
+            color: rgba(241,233,220,0.65);
+
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .style-item:hover,
+        .style-item.active {
+            background: transparent;
+            color: rgba(241,233,220,0.65);
+        }
+
+        /* Moving gold border */
+
+        .active-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            border: 1.5px solid #D6AD60;
+            border-radius: 30px;
+
+            pointer-events: none;
+            z-index: 1;
+
+            transition:
+                left 0.5s cubic-bezier(.22,1,.36,1),
+                top 0.5s ease,
+                width 0.4s ease,
+                height 0.4s ease;
+        }
+
+        /* Animations */
+
+        @keyframes goldShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes titleAppear {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes contentAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+                filter: blur(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+            .gallery {
+                column-width: 140px;
+                column-gap: 12px;
+            }
+
+            .gallery div {
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .gallery {
+                column-width: 120px;
+                column-gap: 10px;
+            }
+        }
+
+        .style-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.fa-name {
+    font-size: 15px;
+}
+
+.en-name {
+    font-size: 11px;
+    direction: ltr;
+    opacity: 0.75;
+}
+
+
+.playpen-sans-arabic-uniquifier {
+  font-family: "Playpen Sans Arabic", cursive;
+  font-optical-sizing: auto;
+  font-weight: weight;
+  font-style: normal;
+}
+
+.style-categories {
+    animation: contentAppear 1s ease 0.2s both;
+}
+
+.side-menu a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Menu wings */
+
+.side-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.menu-wing {
+    width: 35px;
+    height: auto;
+    object-fit: contain;
+}
+
+.right-wing {
+    transform: scaleX(-1);
+}
+
+.side-menu a span {
+    flex-shrink: 0;
+}
+
+
+/* Artwork Lightbox */
+
+.art-lightbox {
     position: fixed;
-    top: calc(50% + 180px);
-    left: 50%;
-    transform: translateX(-50%);
+    inset: 0;
+    z-index: 2000;
 
-    padding: 12px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    background: #4f091d;
-    color: #fff;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
-    border: none;
-    border-radius: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s ease;
 
-    font-family: "Anton", sans-serif;
-    font-size: 16px;
-    letter-spacing: 1px;
+    padding: 40px;
+}
 
+.art-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Artwork Container */
+
+.lightbox-artwork {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: fit-content;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+/* Artwork Image */
+
+.lightbox-image {
+    display: block;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 4px;
+
+    transform: scale(0.94);
+    transition: transform 0.4s ease;
+}
+
+.art-lightbox.active .lightbox-image {
+    transform: scale(1);
+}
+
+/* Artwork Style */
+
+.lightbox-style {
+    position: static;
+
+    margin-top: 12px;
+
+    color: #D9A82F;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+
+    opacity: 0.9;
+}
+
+/* Close Button */
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1;
+
+    padding: 0;
     cursor: pointer;
-    transition: 0.3s;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transform: rotate(0deg);
+    transition: transform 0.4s ease, background 0.3s ease;
 }
 
-.main-button:hover {
-    background: #6b102b;
-    transform: translateX(-50%) scale(1.05);
+.lightbox-close:hover {
+    background: rgba(255,255,255,0.2);
+    transform: rotate(180deg);
 }
 
-/* Remove Blue Tap Highlight */
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .art-lightbox {
+        padding: 15px;
+    }
+
+    .lightbox-artwork {
+        max-width: 100%;
+    }
+
+    .lightbox-image {
+        max-width: calc(100vw - 30px);
+        max-height: 78vh;
+    }
+
+    .lightbox-style {
+        margin-top: 9px;
+        font-size: 12px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+
+/* Remove blue tap highlight everywhere */
 
 *,
 *::before,
@@ -215,7 +552,7 @@
     -webkit-touch-callout: none;
 }
 
-/* Remove Focus Effects */
+/* Remove default focus outline */
 
 *:focus,
 *:focus-visible,
@@ -223,98 +560,517 @@
     outline: none !important;
 }
 
-/* Buttons and Links */
+/* Remove browser default button effects */
 
 button,
-a {
+a,
+input,
+textarea,
+select {
     -webkit-tap-highlight-color: transparent !important;
-    user-select: none;
-    -webkit-user-select: none;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
-/* Music Button */
+/* Remove focus shadows */
 
-#music-toggle:focus,
-#music-toggle:active,
-#music-toggle:focus-visible,
-.main-button:focus,
-.main-button:active,
-.main-button:focus-visible {
+button:focus,
+button:focus-visible,
+a:focus,
+a:focus-visible {
     outline: none !important;
     box-shadow: none !important;
+}
+
+.lightbox-close span {
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 1;
+}
+
+/* Download Button */
+
+.lightbox-download {
+    position: absolute;
+    top: 25px;
+    right: 90px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lightbox-download:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.08);
+}
+
+.lightbox-download span {
+    font-size: 24px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .lightbox-download {
+        top: 15px;
+        right: 75px;
+    }
 }
     </style>
 </head>
 
 <body>
 
-    <!-- Main Artwork -->
-    <div class="artwork">
-        <img
-            src="https://raw.githubusercontent.com/ArtFulls/photos/d1f9a99d56dfca75028eec506439a511c9f5b778/photo_2026-12-18_19-35-38.jpg"
-            alt="Painting"
-        >
-    </div>
+    <nav class="top-bar">
 
-    <a href="/explore/" class="main-button">Explore Art</a>
+        <a href="/" class="back-button">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
 
-    <!-- Text -->
-    <div class="page-title anton-regular">
-        ArtFulls
-    </div>
+        <h2 class="page-title">Explore</h2>
 
-    <div class="page-subtitle anton-regular">
-        A World Full of Art
-    </div>
+        <button class="menu-button" id="menu-button">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
 
-    <!-- Statue -->
-    <img
-        class="statue"
-        src="https://raw.githubusercontent.com/ArtFulls/photos/3b1400dafdea40a544faa9c7f3950b100c113060/Rape-of-Proserpina-by-lorenzo-Ghiglieri-Trasnparent.png"
-        alt="The Rape of Proserpina"
-    >
+    </nav>
 
-    <!-- Background Music -->
-    <audio id="background-music" loop preload="auto">
-        <source src="https://raw.githubusercontent.com/ArtFulls/photos/6bb207148b748bb27ff8ab3441b54e03d93c70c3/hans_zimmer_interstellar_day%20one%20128.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Side menu -->
 
-    <button id="music-toggle" aria-label="Toggle music">
-    <span class="material-symbols-outlined">music_off</span>
+<div class="side-menu" id="side-menu">
+
+    <button class="close-menu" id="close-menu">
+        <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <a href="/">
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing">
+        <span>Home</span>
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing right-wing">
+    </a>
+
+    <a href="/explore/">
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing">
+        <span>Explore</span>
+        <img src="https://raw.githubusercontent.com/ArtFulls/photos/f97f563f583cf3cb9a02097d3cfd032824a41b8d/photo_2026-12-20_14-56-47-2.png" class="menu-wing right-wing">
+    </a>
+
+</div>
+
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<!-- Artwork Lightbox -->
+
+<div class="art-lightbox" id="art-lightbox">
+
+    <button class="lightbox-download" id="lightbox-download">
+    <span class="material-symbols-outlined">download</span>
 </button>
 
+    <button class="lightbox-close" id="lightbox-close">
+        <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <div class="lightbox-artwork">
+
+        <img class="lightbox-image" id="lightbox-image">
+
+        <div class="lightbox-style" id="lightbox-style"></div>
+
+    </div>
+
+</div>
+
+    <!-- Categories -->
+
+<div class="style-categories" id="style-categories">
+
+    <span class="active-border" id="active-border"></span>
+
+    <button class="style-item active" data-filter="all">
+        <span class="fa-name playpen-sans-arabic-uniquifier">همه</span>
+        <span class="en-name">All</span>
+    </button>
+
+    <button class="style-item" data-filter="Cubism">
+        <span class="fa-name playpen-sans-arabic-uniquifier">کوبیسم</span>
+        <span class="en-name">Cubism</span>
+    </button>
+
+    <button class="style-item" data-filter="Realism">
+        <span class="fa-name playpen-sans-arabic-uniquifier">رئالیسم</span>
+        <span class="en-name">Realism</span>
+    </button>
+
+    <button class="style-item" data-filter="Minimalism">
+        <span class="fa-name playpen-sans-arabic-uniquifier">مینیمالیسم</span>
+        <span class="en-name">Minimalism</span>
+    </button>
+
+    <button class="style-item" data-filter="Expressionism">
+        <span class="fa-name playpen-sans-arabic-uniquifier">اکسپرسیونیسم</span>
+        <span class="en-name">Expressionism</span>
+    </button>
+
+    <button class="style-item" data-filter="DigitalArt">
+        <span class="fa-name playpen-sans-arabic-uniquifier">دیجیتال آرت</span>
+        <span class="en-name">Digital Art</span>
+    </button>
+
+    <button class="style-item" data-filter="Hyperrealism">
+        <span class="fa-name playpen-sans-arabic-uniquifier">هایپررئالیسم</span>
+        <span class="en-name">Hyperrealism</span>
+    </button>
+
+    <button class="style-item" data-filter="Fantasy&Fiction">
+        <span class="fa-name playpen-sans-arabic-uniquifier">فانتزی و فیکشن</span>
+        <span class="en-name">Fantasy & Fiction</span>
+    </button>
+
+    <button class="style-item" data-filter="Cyberpunk">
+        <span class="fa-name playpen-sans-arabic-uniquifier">سایبرپانک</span>
+        <span class="en-name">Cyberpunk</span>
+    </button>
+
+</div>
+
+    <!-- Gallery -->
+
+    <main class="gallery">
+
+        <div data-style="Cubism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/8edbb64a79e2a109295daf77f6e55d62294bc642/Art/IMG_20261219_195640_017.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Cubism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/8edbb64a79e2a109295daf77f6e55d62294bc642/Art/IMG_20261219_195643_042.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Cubism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/8edbb64a79e2a109295daf77f6e55d62294bc642/Art/IMG_20261219_195646_871.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Realism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/a44cb65818d7424a7830f8e4e2afde4754770b72/Art/IMG_20261220_142242_047.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Realism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/8d38d9309ac2b6ef52d1985320ef1348efb75299/Art/IMG_20261220_142626_187.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Minimalism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/a42738a0a332de669255d64190a0b9fce8a79799/Art/Minimalist%20Solar%20System%20Illustration.png" alt="Artwork">
+        </div>
+
+        <div data-style="Expressionism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/7db3ad1efc1e4ca3efb256171af65de096fa91b6/Art/Floating%20Forest%20Island%20at%20Sunset.png" alt="Artwork">
+        </div>
+
+        <div data-style="Realism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/da33bd5f1486e2708d8a792f550cf3ed246a63c1/Art/IMG_20261221_120356_198.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Realism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/da33bd5f1486e2708d8a792f550cf3ed246a63c1/Art/IMG_20261221_120906_307.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Minimalism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/bf0a5dfdfaea1f5f9e8821e1bddc20ad45229d5c/Art/IMG_20261221_131115_287.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Minimalism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/bf0a5dfdfaea1f5f9e8821e1bddc20ad45229d5c/Art/IMG_20261221_131115_100.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Minimalism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/bf0a5dfdfaea1f5f9e8821e1bddc20ad45229d5c/Art/IMG_20261221_131115_191.jpg" alt="Artwork">
+        </div>
+
+        <div data-style="Minimalism">
+            <img src="https://raw.githubusercontent.com/ArtFulls/photos/bf0a5dfdfaea1f5f9e8821e1bddc20ad45229d5c/Art/IMG_20261221_131115_035.jpg" alt="Artwork">
+        </div>
+
+
+    </main>
+
     <script>
-        const music = document.getElementById("background-music");
-        const musicButton = document.getElementById("music-toggle");
-        const musicIcon = musicButton.querySelector("span");
+        /* Side menu */
 
-        let isPlaying = false;
+        const menuButton = document.getElementById("menu-button");
+        const closeButton = document.getElementById("close-menu");
+        const sideMenu = document.getElementById("side-menu");
+        const overlay = document.getElementById("menu-overlay");
 
-        async function playMusic() {
-            try {
-                await music.play();
-
-                isPlaying = true;
-                musicIcon.textContent = "music_note";
-
-            } catch (error) {
-                isPlaying = false;
-                musicIcon.textContent = "music_off";
-            }
+        function openMenu() {
+            sideMenu.classList.add("active");
+            overlay.classList.add("active");
         }
 
-        musicButton.addEventListener("click", async () => {
-            if (isPlaying) {
-                music.pause();
-                isPlaying = false;
-                musicIcon.textContent = "music_off";
-            } else {
-                await playMusic();
-            }
+        function closeMenu() {
+            sideMenu.classList.remove("active");
+            overlay.classList.remove("active");
+        }
+
+        menuButton.addEventListener("click", openMenu);
+        closeButton.addEventListener("click", closeMenu);
+        overlay.addEventListener("click", closeMenu);
+
+        /* Moving category border */
+
+        const categories = document.getElementById("style-categories");
+        const items = categories.querySelectorAll(".style-item");
+        const activeBorder = document.getElementById("active-border");
+
+        function moveBorder(item) {
+            activeBorder.style.left = item.offsetLeft + "px";
+            activeBorder.style.top = item.offsetTop + "px";
+            activeBorder.style.width = item.offsetWidth + "px";
+            activeBorder.style.height = item.offsetHeight + "px";
+        }
+
+        items.forEach(item => {
+            item.addEventListener("click", () => {
+                items.forEach(btn => btn.classList.remove("active"));
+                item.classList.add("active");
+
+                moveBorder(item);
+            });
         });
 
-        window.addEventListener("load", playMusic);
-    </script>
+        window.addEventListener("load", () => {
+            moveBorder(categories.querySelector(".style-item.active"));
+        });
+
+        window.addEventListener("resize", () => {
+            moveBorder(categories.querySelector(".style-item.active"));
+        });
+
+
+        const styleButtons = document.querySelectorAll(".style-item");
+const artworks = document.querySelectorAll(".gallery > div");
+
+styleButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const selectedStyle = button.dataset.filter;
+
+        // تغییر سبک فعال
+        styleButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        // فیلتر آثار
+        artworks.forEach(artwork => {
+            const artworkStyle = artwork.dataset.style;
+
+            if (selectedStyle === "all" || artworkStyle === selectedStyle) {
+                artwork.style.display = "";
+            } else {
+                artwork.style.display = "none";
+            }
+        });
+    });
+});
+
+
+/* Artwork Lightbox */
+
+const lightbox = document.getElementById("art-lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxStyle = document.getElementById("lightbox-style");
+const lightboxClose = document.getElementById("lightbox-close");
+const lightboxDownload = document.getElementById("lightbox-download");
+
+let currentArtworkIndex = 0;
+let wheelLocked = false;
+let touchStartX = 0;
+
+function getVisibleArtworks() {
+    return [...artworks].filter(artwork =>
+        artwork.style.display !== "none"
+    );
+}
+
+function showArtwork(index, direction = 0) {
+
+    const visible = getVisibleArtworks();
+
+    if (index < 0 || index >= visible.length) return;
+
+    currentArtworkIndex = index;
+
+    const artwork = visible[index];
+    const img = artwork.querySelector("img");
+
+    lightboxImage.style.opacity = "0";
+    lightboxImage.style.transform =
+        `translateX(${direction * 25}px)`;
+
+    setTimeout(() => {
+
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+
+        lightboxStyle.textContent = artwork.dataset.style || "";
+
+        lightboxImage.style.transform = "translateX(0)";
+        lightboxImage.style.opacity = "1";
+
+    }, 120);
+}
+
+function changeArtwork(direction) {
+
+    const visible = getVisibleArtworks();
+    const next = currentArtworkIndex + direction;
+
+    if (next < 0 || next >= visible.length) return;
+
+    showArtwork(next, direction);
+}
+
+artworks.forEach(artwork => {
+
+    artwork.style.cursor = "pointer";
+
+    artwork.addEventListener("click", () => {
+
+        const visible = getVisibleArtworks();
+        const index = visible.indexOf(artwork);
+
+        if (index === -1) return;
+
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+
+        showArtwork(index);
+
+    });
+
+});
+
+lightbox.addEventListener("wheel", e => {
+
+    if (!lightbox.classList.contains("active")) return;
+
+    let delta = e.deltaX;
+
+    if (e.shiftKey && Math.abs(delta) < 1) {
+        delta = e.deltaY;
+    }
+
+    if (Math.abs(delta) < 25) return;
+
+    e.preventDefault();
+
+    if (wheelLocked) return;
+
+    wheelLocked = true;
+
+    changeArtwork(delta > 0 ? 1 : -1);
+
+    setTimeout(() => {
+        wheelLocked = false;
+    }, 350);
+
+}, { passive: false });
+
+lightbox.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", e => {
+
+    const difference =
+        touchStartX - e.changedTouches[0].screenX;
+
+    if (Math.abs(difference) < 50) return;
+
+    changeArtwork(difference > 0 ? 1 : -1);
+
+}, { passive: true });
+
+document.addEventListener("keydown", e => {
+
+    if (!lightbox.classList.contains("active")) return;
+
+    if (e.key === "ArrowRight") changeArtwork(1);
+if (e.key === "ArrowLeft") changeArtwork(-1);
+
+});
+
+lightboxDownload.addEventListener("click", async () => {
+
+    const imageUrl = lightboxImage.src;
+
+    if (!imageUrl) return;
+
+    try {
+
+        const response = await fetch(imageUrl);
+
+        if (!response.ok) throw new Error("Download failed");
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "ArtFulls-Artwork.jpg";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    } catch (error) {
+
+        window.open(imageUrl, "_blank");
+
+    }
+
+});
+
+function closeLightbox() {
+
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", e => {
+
+    if (e.target === lightbox) {
+        closeLightbox();
+    }
+
+});
+
+document.addEventListener("keydown", e => {
+
+    if (e.key === "Escape") {
+        closeLightbox();
+    }
+
+});
+
+</script>
 
 </body>
 </html>
