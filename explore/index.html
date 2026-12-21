@@ -860,14 +860,132 @@ styleButtons.forEach(button => {
     });
 });
 
+
 /* Artwork Lightbox */
 
 const lightbox = document.getElementById("art-lightbox");
 const lightboxImage = document.getElementById("lightbox-image");
 const lightboxStyle = document.getElementById("lightbox-style");
 const lightboxClose = document.getElementById("lightbox-close");
-
 const lightboxDownload = document.getElementById("lightbox-download");
+
+let currentArtworkIndex = 0;
+let wheelLocked = false;
+let touchStartX = 0;
+
+function getVisibleArtworks() {
+    return [...artworks].filter(artwork =>
+        artwork.style.display !== "none"
+    );
+}
+
+function showArtwork(index, direction = 0) {
+
+    const visible = getVisibleArtworks();
+
+    if (index < 0 || index >= visible.length) return;
+
+    currentArtworkIndex = index;
+
+    const artwork = visible[index];
+    const img = artwork.querySelector("img");
+
+    lightboxImage.style.opacity = "0";
+    lightboxImage.style.transform =
+        `translateX(${direction * 25}px)`;
+
+    setTimeout(() => {
+
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+
+        lightboxStyle.textContent = artwork.dataset.style || "";
+
+        lightboxImage.style.transform = "translateX(0)";
+        lightboxImage.style.opacity = "1";
+
+    }, 120);
+}
+
+function changeArtwork(direction) {
+
+    const visible = getVisibleArtworks();
+    const next = currentArtworkIndex + direction;
+
+    if (next < 0 || next >= visible.length) return;
+
+    showArtwork(next, direction);
+}
+
+artworks.forEach(artwork => {
+
+    artwork.style.cursor = "pointer";
+
+    artwork.addEventListener("click", () => {
+
+        const visible = getVisibleArtworks();
+        const index = visible.indexOf(artwork);
+
+        if (index === -1) return;
+
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+
+        showArtwork(index);
+
+    });
+
+});
+
+lightbox.addEventListener("wheel", e => {
+
+    if (!lightbox.classList.contains("active")) return;
+
+    let delta = e.deltaX;
+
+    if (e.shiftKey && Math.abs(delta) < 1) {
+        delta = e.deltaY;
+    }
+
+    if (Math.abs(delta) < 25) return;
+
+    e.preventDefault();
+
+    if (wheelLocked) return;
+
+    wheelLocked = true;
+
+    changeArtwork(delta > 0 ? 1 : -1);
+
+    setTimeout(() => {
+        wheelLocked = false;
+    }, 350);
+
+}, { passive: false });
+
+lightbox.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", e => {
+
+    const difference =
+        touchStartX - e.changedTouches[0].screenX;
+
+    if (Math.abs(difference) < 50) return;
+
+    changeArtwork(difference > 0 ? 1 : -1);
+
+}, { passive: true });
+
+document.addEventListener("keydown", e => {
+
+    if (!lightbox.classList.contains("active")) return;
+
+    if (e.key === "ArrowLeft") changeArtwork(1);
+    if (e.key === "ArrowRight") changeArtwork(-1);
+
+});
 
 lightboxDownload.addEventListener("click", async () => {
 
@@ -876,65 +994,43 @@ lightboxDownload.addEventListener("click", async () => {
     if (!imageUrl) return;
 
     try {
+
         const response = await fetch(imageUrl);
 
-        if (!response.ok) {
-            throw new Error("Download failed");
-        }
+        if (!response.ok) throw new Error("Download failed");
 
         const blob = await response.blob();
-        const downloadUrl = URL.createObjectURL(blob);
+        const url = URL.createObjectURL(blob);
 
         const link = document.createElement("a");
-        link.href = downloadUrl;
+
+        link.href = url;
         link.download = "ArtFulls-Artwork.jpg";
 
         document.body.appendChild(link);
         link.click();
         link.remove();
 
-        setTimeout(() => {
-            URL.revokeObjectURL(downloadUrl);
-        }, 1000);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     } catch (error) {
+
         window.open(imageUrl, "_blank");
+
     }
-
-});
-
-artworks.forEach(artwork => {
-
-    const img = artwork.querySelector("img");
-
-    artwork.style.cursor = "pointer";
-
-    artwork.addEventListener("click", () => {
-
-        lightboxImage.src = img.src;
-        lightboxImage.alt = img.alt;
-
-        lightboxStyle.textContent = artwork.dataset.style || "";
-
-        lightbox.classList.add("active");
-
-        document.body.style.overflow = "hidden";
-
-    });
 
 });
 
 function closeLightbox() {
 
     lightbox.classList.remove("active");
-
     document.body.style.overflow = "";
 
 }
 
 lightboxClose.addEventListener("click", closeLightbox);
 
-lightbox.addEventListener("click", (e) => {
+lightbox.addEventListener("click", e => {
 
     if (e.target === lightbox) {
         closeLightbox();
@@ -942,14 +1038,15 @@ lightbox.addEventListener("click", (e) => {
 
 });
 
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", e => {
 
     if (e.key === "Escape") {
         closeLightbox();
     }
 
 });
-    </script>
+
+</script>
 
 </body>
 </html>
