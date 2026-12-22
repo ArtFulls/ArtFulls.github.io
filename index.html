@@ -243,10 +243,37 @@ a {
     outline: none !important;
     box-shadow: none !important;
 }
+
+
+.page-image {
+    position: fixed;
+    top: 145px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 7;
+    pointer-events: none;
+}
+
+.under-line-image {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
     </style>
 </head>
 
 <body>
+
+    <div class="page-image">
+    <img
+        src="https://ketab.land/wp-content/uploads/2024/11/yalda-image-fotter.webp"
+        alt="ArtFulls"
+        class="under-line-image"
+    >
+</div>
+
 
     <!-- Main Artwork -->
     <div class="artwork">
