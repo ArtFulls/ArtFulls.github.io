@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,28 +15,28 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=music_off,music_note" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=music_off,music_note">
 
-    <meta name="google-site-verification" content="7tTKXOEe8bDjEgckjhxCedJpJcXKEP9llV0sabslx0I" />
+    <meta name="google-site-verification" content="7tTKXOEe8bDjEgckjhxCedJpJcXKEP9llV0sabslx0I">
 
     <title>ArtFulls | Art Gallery</title>
 
-<meta name="description" content="ArtFulls is an online art gallery featuring beautiful paintings, famous artists, and different art styles.">
+    <meta name="description" content="ArtFulls is an online art gallery featuring beautiful paintings, famous artists, and different art styles.">
 
-<meta name="keywords" content="ArtFulls, Art Fulls, art gallery, paintings, famous paintings, artwork">
+    <meta name="keywords" content="ArtFulls, Art Fulls, art gallery, paintings, famous paintings, artwork">
 
-<meta name="author" content="ArtFulls">
+    <meta name="author" content="ArtFulls">
 
-<meta property="og:site_name" content="ArtFulls">
-<meta property="og:title" content="ArtFulls | Art Gallery">
-<meta property="og:description" content="Discover beautiful paintings and explore the world of art.">
-<meta property="og:url" content="https://artfulls.github.io/">
-
-    <title>ArtFulls</title>
+    <meta property="og:site_name" content="ArtFulls">
+    <meta property="og:title" content="ArtFulls | Art Gallery">
+    <meta property="og:description" content="Discover beautiful paintings and explore the world of art.">
+    <meta property="og:url" content="https://artfulls.github.io/">
 
     <style>
+
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent !important;
         }
 
         html, body {
@@ -56,52 +55,106 @@
         }
 
         /* Main Artwork */
+
         .artwork {
             position: relative;
-            z-index: 1;
+
             width: 500px;
-            max-width: calc(100% - 30px);
-            border-radius: 5px;
-            overflow: hidden;
+            max-width: 90vw;
+
+            height: auto;
+
+            isolation: isolate;
+            overflow: visible;
+
+            margin-top: 100px;
+
+            z-index: 1;
         }
 
-        .artwork img {
+        /* Main Background Image */
+
+        .background-image {
+            position: relative;
+            z-index: 1;
+
             display: block;
+
             width: 100%;
             height: auto;
         }
 
-        /* Text */
+        /* Statue */
+
+        .statue {
+            position: absolute;
+
+            z-index: 3;
+
+            width: 90%;
+            max-width: none;
+            height: auto;
+
+            left: 47%;
+            bottom: 0;
+
+            transform: translate(-50%, -4%);
+
+            pointer-events: none;
+        }
+
+        /* Page Title */
+
         .page-title {
             position: fixed;
+
             top: 30px;
             left: 0;
+
             width: 100%;
+
             text-align: center;
+
             font-size: 32px;
             font-family: "Anton", sans-serif;
+
             color: #4f091d;
+
             z-index: 5;
         }
 
+        /* Subtitle */
+
         .page-subtitle {
             position: fixed;
+
             top: 70px;
             left: 0;
+
             width: 100%;
+
             text-align: center;
+
             font-size: 15px;
             font-family: "Anton", sans-serif;
+
             color: #4f091d;
+
             z-index: 6;
         }
 
+        /* Title Underline */
+
         .page-title::after {
             content: "";
+
             display: block;
+
             width: 260px;
             max-width: 80%;
+
             height: 1.5px;
+
             margin: 30px auto 0;
 
             background: linear-gradient(
@@ -119,23 +172,41 @@
             font-style: normal;
         }
 
-        /* Statue */
-        .statue {
+        /* Watermelon Image */
+
+        .page-image {
             position: fixed;
-            top: 100px;
-            left: -10px;
+
+            top: 125px;
+            left: 0;
+
             width: 100%;
-            height: auto;
-            object-fit: contain;
-            z-index: 10;
+
+            display: flex;
+            justify-content: center;
+
+            z-index: 7;
+
             pointer-events: none;
         }
 
+        .under-line-image {
+            display: block;
+
+            width: 60px;
+            height: auto;
+
+            object-fit: contain;
+        }
+
         /* Music Button */
+
         #music-toggle {
             position: fixed;
+
             top: 20px;
             right: 20px;
+
             z-index: 100;
 
             width: 42px;
@@ -147,9 +218,11 @@
 
             border: 1px solid rgba(79, 9, 29, 0.25);
             border-radius: 50%;
+
             background: rgba(255, 255, 255, 0.5);
 
             color: #4f091d;
+
             cursor: pointer;
 
             backdrop-filter: blur(10px);
@@ -160,9 +233,11 @@
 
         #music-toggle span {
             font-family: "Material Symbols Outlined";
+
             font-size: 22px;
             font-weight: normal;
             font-style: normal;
+
             line-height: 1;
         }
 
@@ -171,121 +246,98 @@
         }
 
         .material-symbols-outlined {
-    font-variation-settings:
-        'FILL' 0,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24;
-}
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24;
+        }
 
-/* Main Button */
-.main-button {
-    position: fixed;
-    top: calc(50% + 180px);
-    left: 50%;
-    transform: translateX(-50%);
+        /* Main Button */
 
-    padding: 12px 35px;
+        .main-button {
+            position: fixed;
 
-    background: #4f091d;
-    color: #fff;
+            top: calc(50% + 180px);
+            left: 50%;
 
-    border: none;
-    border-radius: 30px;
+            transform: translateX(-50%);
 
-    font-family: "Anton", sans-serif;
-    font-size: 16px;
-    letter-spacing: 1px;
+            padding: 12px 35px;
 
-    cursor: pointer;
-    transition: 0.3s;
-}
+            background: #4f091d;
+            color: #fff;
 
-.main-button:hover {
-    background: #6b102b;
-    transform: translateX(-50%) scale(1.05);
-}
+            border: none;
+            border-radius: 30px;
 
-/* Remove Blue Tap Highlight */
+            font-family: "Anton", sans-serif;
+            font-size: 16px;
+            letter-spacing: 1px;
 
-*,
-*::before,
-*::after {
-    -webkit-tap-highlight-color: transparent !important;
-    -webkit-touch-callout: none;
-}
+            cursor: pointer;
 
-/* Remove Focus Effects */
+            transition: 0.3s;
 
-*:focus,
-*:focus-visible,
-*:active {
-    outline: none !important;
-}
+            z-index: 10;
+        }
 
-/* Buttons and Links */
+        .main-button:hover {
+            background: #6b102b;
 
-button,
-a {
-    -webkit-tap-highlight-color: transparent !important;
-    user-select: none;
-    -webkit-user-select: none;
-}
+            transform: translateX(-50%) scale(1.05);
+        }
 
-/* Music Button */
+        /* Remove Focus Effects */
 
-#music-toggle:focus,
-#music-toggle:active,
-#music-toggle:focus-visible,
-.main-button:focus,
-.main-button:active,
-.main-button:focus-visible {
-    outline: none !important;
-    box-shadow: none !important;
-}
+        *:focus,
+        *:focus-visible,
+        *:active {
+            outline: none !important;
+        }
 
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent !important;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-.page-image {
-    position: fixed;
-    top: 100px;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    z-index: 7;
-    pointer-events: none;
-}
+        #music-toggle:focus,
+        #music-toggle:active,
+        #music-toggle:focus-visible,
+        .main-button:focus,
+        .main-button:active,
+        .main-button:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
 
-.under-line-image {
-    width: 60px;
-    height: auto;
-    object-fit: contain;
-}
     </style>
 </head>
 
 <body>
 
-    <div class="page-image">
-    <img
-        src="https://ketab.land/wp-content/uploads/2024/11/yalda-image-fotter.webp"
-        alt="ArtFulls"
-        class="under-line-image"
-    >
-</div>
-
-
     <!-- Main Artwork -->
+
     <div class="artwork">
+
         <img
+            class="background-image"
             src="https://raw.githubusercontent.com/ArtFulls/photos/d1f9a99d56dfca75028eec506439a511c9f5b778/photo_2026-12-18_19-35-38.jpg"
             alt="Painting"
         >
+
+        <img
+            class="statue"
+            src="https://raw.githubusercontent.com/ArtFulls/photos/3b1400dafdea40a544faa9c7f3950b100c113060/Rape-of-Proserpina-by-lorenzo-Ghiglieri-Trasnparent.png"
+            alt="The Rape of Proserpina"
+        >
+
     </div>
 
-    <a href="/explore/" class="main-button">Explore Art</a>
+    <!-- Title -->
 
-    <!-- Text -->
     <div class="page-title anton-regular">
         ArtFulls
     </div>
@@ -294,23 +346,40 @@ a {
         A World Full of Art
     </div>
 
-    <!-- Statue -->
-    <img
-        class="statue"
-        src="https://raw.githubusercontent.com/ArtFulls/photos/3b1400dafdea40a544faa9c7f3950b100c113060/Rape-of-Proserpina-by-lorenzo-Ghiglieri-Trasnparent.png"
-        alt="The Rape of Proserpina"
-    >
+    <!-- Watermelon Image -->
+
+    <div class="page-image">
+
+        <img
+            src="https://ketab.land/wp-content/uploads/2024/11/yalda-image-fotter.webp"
+            alt="Watermelon"
+            class="under-line-image"
+        >
+
+    </div>
+
+    <!-- Main Button -->
+
+    <a href="/explore/" class="main-button">
+        Explore Art
+    </a>
 
     <!-- Background Music -->
+
     <audio id="background-music" loop preload="auto">
-        <source src="https://raw.githubusercontent.com/ArtFulls/photos/6bb207148b748bb27ff8ab3441b54e03d93c70c3/hans_zimmer_interstellar_day%20one%20128.mp3" type="audio/mpeg">
+        <source
+            src="https://raw.githubusercontent.com/ArtFulls/photos/6bb207148b748bb27ff8ab3441b54e03d93c70c3/hans_zimmer_interstellar_day%20one%20128.mp3"
+            type="audio/mpeg">
     </audio>
 
+    <!-- Music Button -->
+
     <button id="music-toggle" aria-label="Toggle music">
-    <span class="material-symbols-outlined">music_off</span>
-</button>
+        <span class="material-symbols-outlined">music_off</span>
+    </button>
 
     <script>
+
         const music = document.getElementById("background-music");
         const musicButton = document.getElementById("music-toggle");
         const musicIcon = musicButton.querySelector("span");
@@ -318,29 +387,42 @@ a {
         let isPlaying = false;
 
         async function playMusic() {
+
             try {
+
                 await music.play();
 
                 isPlaying = true;
                 musicIcon.textContent = "music_note";
 
             } catch (error) {
+
                 isPlaying = false;
                 musicIcon.textContent = "music_off";
+
             }
+
         }
 
         musicButton.addEventListener("click", async () => {
+
             if (isPlaying) {
+
                 music.pause();
+
                 isPlaying = false;
                 musicIcon.textContent = "music_off";
+
             } else {
+
                 await playMusic();
+
             }
+
         });
 
         window.addEventListener("load", playMusic);
+
     </script>
 
 </body>
