@@ -15,6 +15,9 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=music_off,music_note">
 
     <meta name="google-site-verification" content="7tTKXOEe8bDjEgckjhxCedJpJcXKEP9llV0sabslx0I">
@@ -34,302 +37,304 @@
 
     <style>
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent !important;
-        }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            overflow: hidden;
-            overscroll-behavior: none;
-        }
-
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #cacaca;
-        }
-
-        /* Main Artwork */
-
-        .artwork {
-            position: relative;
-
-            width: 500px;
-            max-width: 90vw;
-
-            height: auto;
-
-            isolation: isolate;
-            overflow: visible;
-
-            margin-top: 100px;
-
-            z-index: 1;
-        }
-
-        /* Main Background Image */
-
-        .background-image {
-            position: relative;
-            z-index: 1;
-
-            display: block;
-
-            width: 100%;
-            height: auto;
-        }
-
-        /* Statue */
-
-        .statue {
-            position: absolute;
-
-            z-index: 3;
-
-            width: 90%;
-            max-width: none;
-            height: auto;
-
-            left: 47%;
-            bottom: 0;
-
-            transform: translate(-50%, -4%);
-
-            pointer-events: none;
-        }
-
-        /* Page Title */
-
-        .page-title {
-            position: fixed;
-
-            top: 30px;
-            left: 0;
-
-            width: 100%;
-
-            text-align: center;
-
-            font-size: 32px;
-            font-family: "Anton", sans-serif;
-
-            color: #4f091d;
-
-            z-index: 5;
-        }
-
-        /* Subtitle */
-
-        .page-subtitle {
-            position: fixed;
-
-            top: 70px;
-            left: 0;
-
-            width: 100%;
-
-            text-align: center;
-
-            font-size: 15px;
-            font-family: "Anton", sans-serif;
-
-            color: #4f091d;
-
-            z-index: 6;
-        }
-
-        /* Title Underline */
-
-        .page-title::after {
-            content: "";
-
-            display: block;
-
-            width: 260px;
-            max-width: 80%;
-
-            height: 1.5px;
-
-            margin: 30px auto 0;
-
-            background: linear-gradient(
-                to right,
-                transparent,
-                #4f091d 20%,
-                #4f091d 80%,
-                transparent
-            );
-        }
-
-        .anton-regular {
-            font-family: "Anton", sans-serif;
-            font-weight: 400;
-            font-style: normal;
-        }
-
-        /* Watermelon Image */
-
-        .page-image {
-            position: fixed;
-
-            top: 125px;
-            left: 0;
-
-            width: 100%;
-
-            display: flex;
-            justify-content: center;
-
-            z-index: 7;
-
-            pointer-events: none;
-        }
-
-        .under-line-image {
-            display: block;
-
-            width: 60px;
-            height: auto;
-
-            object-fit: contain;
-        }
-
-        /* Music Button */
-
-        #music-toggle {
-            position: fixed;
-
-            top: 20px;
-            right: 20px;
-
-            z-index: 100;
-
-            width: 42px;
-            height: 42px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border: 1px solid rgba(79, 9, 29, 0.25);
-            border-radius: 50%;
-
-            background: rgba(255, 255, 255, 0.5);
-
-            color: #4f091d;
-
-            cursor: pointer;
-
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-
-            transition: 0.3s;
-        }
-
-        #music-toggle span {
-            font-family: "Material Symbols Outlined";
-
-            font-size: 22px;
-            font-weight: normal;
-            font-style: normal;
-
-            line-height: 1;
-        }
-
-        #music-toggle:hover {
-            transform: scale(1.08);
-        }
-
-        .material-symbols-outlined {
-            font-variation-settings:
-                'FILL' 0,
-                'wght' 400,
-                'GRAD' 0,
-                'opsz' 24;
-        }
-
-        /* Main Button */
-
-        .main-button {
-            position: fixed;
-
-            top: calc(50% + 180px);
-            left: 50%;
-
-            transform: translateX(-50%);
-
-            padding: 12px 35px;
-
-            background: #4f091d;
-            color: #fff;
-
-            border: none;
-            border-radius: 30px;
-
-            font-family: "Anton", sans-serif;
-            font-size: 16px;
-            letter-spacing: 1px;
-
-            cursor: pointer;
-
-            transition: 0.3s;
-
-            z-index: 10;
-        }
-
-        .main-button:hover {
-            background: #6b102b;
-
-            transform: translateX(-50%) scale(1.05);
-        }
-
-        /* Remove Focus Effects */
-
-        *:focus,
-        *:focus-visible,
-        *:active {
-            outline: none !important;
-        }
-
-        button,
-        a {
-            -webkit-tap-highlight-color: transparent !important;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        #music-toggle:focus,
-        #music-toggle:active,
-        #music-toggle:focus-visible,
-        .main-button:focus,
-        .main-button:active,
-        .main-button:focus-visible {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-
-        /* Disable Text and Image Selection */
+/* ==============================
+   POSITION SETTINGS
+============================== */
+
+:root {
+    --title-top: 30px;
+    --title-size: 32px;
+
+    --subtitle-top: 70px;
+    --subtitle-size: 15px;
+
+    --flower-top: 115px;
+    --flower-left: 50px;
+    --flower-width: 60px;
+
+    --mourning-top: 7px;
+    --mourning-left: -80px;
+    --mourning-size: 20px;
+}
+
+.page-image {
+    top: var(--flower-top);
+    transform: translateX(var(--flower-left));
+}
+
+.under-line-image {
+    width: var(--flower-width);
+}
+
+.mourning-text {
+    position: fixed;
+    top: var(--mourning-top);
+    left: 0;
+    width: 100%;
+    transform: translateX(var(--mourning-left));
+
+    font-family: 'Great Vibes', cursive;
+    font-size: var(--mourning-size);
+    color: #4f091d;
+    text-align: center;
+}
+
+
+/* ==============================
+   ORIGINAL STYLE
+============================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #cacaca;
+}
+
+/* Main Artwork */
+
+.artwork {
+    position: relative;
+    width: 500px;
+    max-width: 90vw;
+    height: auto;
+    isolation: isolate;
+    overflow: visible;
+    margin-top: 100px;
+    z-index: 1;
+}
+
+/* Main Background Image */
+
+.background-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Statue */
+
+.statue {
+    position: absolute;
+    z-index: 3;
+    width: 90%;
+    max-width: none;
+    height: auto;
+    left: 47%;
+    bottom: 0;
+    transform: translate(-50%, -4%);
+    pointer-events: none;
+}
+
+/* Page Title */
+
+.page-title {
+    position: fixed;
+    top: var(--title-top);
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: var(--title-size);
+    font-family: "Anton", sans-serif;
+    color: #4f091d;
+    z-index: 5;
+}
+
+/* Subtitle */
+
+.page-subtitle {
+    position: fixed;
+    top: var(--subtitle-top);
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: var(--subtitle-size);
+    font-family: "Anton", sans-serif;
+    color: #4f091d;
+    z-index: 6;
+}
+
+/* Title Underline */
+
+.page-title::after {
+    content: "";
+    display: block;
+    width: 260px;
+    max-width: 80%;
+    height: 1.5px;
+    margin: 30px auto 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #4f091d 20%,
+        #4f091d 80%,
+        transparent
+    );
+}
+
+.anton-regular {
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Flower Image */
+
+.page-image {
+    position: fixed;
+    top: var(--flower-top);
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 7;
+    pointer-events: none;
+}
+
+.under-line-image {
+    display: block;
+    width: var(--flower-width);
+    height: auto;
+    object-fit: contain;
+}
+
+/* Rest in Peace */
+
+.mourning-text {
+    position: fixed;
+    top: var(--mourning-top);
+    left: 0;
+    width: 100%;
+    font-family: 'Great Vibes', cursive;
+    font-size: var(--mourning-size);
+    color: #4f091d;
+    text-align: center;
+    z-index: 8;
+    pointer-events: none;
+}
+
+/* Music Button */
+
+#music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(79, 9, 29, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    color: #4f091d;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+#music-toggle span {
+    font-family: "Material Symbols Outlined";
+    font-size: 22px;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+}
+
+#music-toggle:hover {
+    transform: scale(1.08);
+}
+
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+}
+
+/* Main Button */
+
+.main-button {
+    position: fixed;
+    top: calc(50% + 180px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 35px;
+    background: #4f091d;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-family: "Anton", sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.main-button:hover {
+    background: #6b102b;
+    transform: translateX(-50%) scale(1.05);
+}
+
+/* Remove Focus Effects */
+
+*:focus,
+*:focus-visible,
+*:active {
+    outline: none !important;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent !important;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#music-toggle:focus,
+#music-toggle:active,
+#music-toggle:focus-visible,
+.main-button:focus,
+.main-button:active,
+.main-button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Disable Text Selection */
 
 * {
     -webkit-user-select: none !important;
     -moz-user-select: none !important;
     -ms-user-select: none !important;
     user-select: none !important;
-
-    -webkit-user-drag: none !important;
-    user-drag: none !important;
 }
 
 /* Disable Image Dragging */
 
 img {
-    pointer-events: none;
     -webkit-user-drag: none;
+    user-select: none;
 }
 
     </style>
@@ -368,9 +373,11 @@ img {
     <!-- aldskfjal Image -->
 
     <div class="page-image">
+    <div class="mourning-text">Rest in Peace</div>
+
 
         <img
-            src="https://png.pngtree.com/png-vector/20250806/ourmid/pngtree-mourning-black-ribbon-tribute-symbol-for-remembrance-png-image_16850062.webp"
+            src="https://raw.githubusercontent.com/ArtFulls/photos/4ebf5d31e5712f8ff6007b5675a474143fd90274/intertwined-blue-green-floral-branches.webp"
             alt="Black Mourning Ribbon"
             class="under-line-image"
         >
